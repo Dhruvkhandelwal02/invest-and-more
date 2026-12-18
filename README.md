@@ -66,7 +66,7 @@ backend\.venv\Scripts\uvicorn.exe app.main:app --app-dir backend --host 0.0.0.0 
 ### Share Publicly on Any Network (Different Wi-Fi / Mobile Data)
 
 * **Instant link from VS Code:** Run the backend above (port `8000`), open the **Ports** tab in VS Code, forward port `8000`, right-click its **Visibility** → **Public**, and share the generated `https://...devtunnels.ms` URL.
-* **Permanent 24/7 free hosting:** Push this repo to GitHub and deploy via the included [render.yaml](render.yaml) blueprint on Render.com.
+* **Permanent 24/7 free hosting:** Push this repo to GitHub and deploy via the included [render.yaml](render.yaml) blueprint on Render.com (automatically provisions a PostgreSQL database and injects `DATABASE_URL`).
 
 ### 2. Start the React Frontend
 In a second terminal:

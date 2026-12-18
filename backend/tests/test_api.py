@@ -6,7 +6,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app.core.database import Base, get_db
+from app.core.database import Base, get_db, normalize_database_url
 from app.main import app
 from app.services import market_data
 
@@ -68,6 +68,16 @@ def client(monkeypatch):
 
 
 def test_health_and_stock_search(client: TestClient):
+    assert (
+        normalize_database_url("postgres://u:p@host:5432/db")
+        == "postgresql+psycopg://u:p@host:5432/db"
+    )
+    assert (
+        normalize_database_url("postgresql://u:p@host:5432/db")
+        == "postgresql+psycopg://u:p@host:5432/db"
+    )
+    assert normalize_database_url("sqlite:///./stocks_api.db") == "sqlite:///./stocks_api.db"
+
     root_res = client.get("/")
     assert root_res.status_code == 200
     assert "Invest &amp; More" in root_res.text or "Invest & More" in root_res.text
